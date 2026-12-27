@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pour Elise — Mon amour 💛</title>
+  <meta name="description" content="Un petit coin d'internet, fait avec tout mon amour, rien que pour toi." />
+
+  <!-- Jolie favicon : un cheval 🐴 -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🐴%3C/text%3E%3C/svg%3E" />
+
+  <!-- Partage (Open Graph) -->
+  <meta property="og:title" content="Pour Elise — Mon amour" />
+  <meta property="og:description" content="Un petit coin d'internet, fait avec tout mon amour, rien que pour toi." />
+  <meta property="og:type" content="website" />
+
+  <!-- Polices élégantes (incluses dans le projet, aucune connexion externe) -->
+  <link rel="stylesheet" href="fonts/fonts.css" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Couche de pétales qui tombent (remplie par le JS) -->
+  <div class="petals" aria-hidden="true"></div>
+
+  <!-- Bouton musique : la mélodie "Pour Elise" 🎵 -->
+  <button class="music-toggle" id="musicToggle" aria-pressed="false" title="Écoute la mélodie qui porte ton nom">
+    <span class="music-icon" aria-hidden="true">♪</span>
+    <span class="music-label">Notre mélodie</span>
+  </button>
+
+  <!-- ============== HERO ============== -->
+  <header class="hero" id="accueil">
+    <div class="hero-hearts" aria-hidden="true"></div>
+    <div class="hero-inner reveal">
+      <p class="overline">Une histoire d'amour · rien que pour toi</p>
+      <h1 class="hero-name">Elise</h1>
+      <p class="hero-tagline">
+        Comme la plus douce des mélodies,<br />
+        celle qui, depuis toujours, porte ton nom.
+      </p>
+      <a href="#lettre" class="scroll-cue" aria-label="Descendre">
+        <span>Entre dans mon cœur</span>
+        <span class="arrow" aria-hidden="true">↓</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============== LETTRE ============== -->
+    <section class="section letter-section" id="lettre">
+      <div class="section-head reveal">
+        <p class="eyebrow">Ma lettre pour toi</p>
+        <h2 class="section-title">Mon Elise</h2>
+      </div>
+
+      <article class="letter reveal">
+        <p class="letter-line drop-cap">
+          Il paraît qu'un cheval ne se donne qu'à celui en qui il a confiance.
+          Toi, tu m'as apprivoisé sans même essayer — et depuis, mon cœur part
+          au galop à chaque fois que je pense à toi.
+        </p>
+        <p class="letter-line">
+          Tu es la plus belle des mélodies, la plus douce des cavalières, et la
+          plus jolie raison de sourire chaque matin. Avec toi, les jours
+          ordinaires se transforment en souvenirs inoubliables.
+        </p>
+        <p class="letter-line">
+          Je t'aime — aujourd'hui, demain, et pour toujours.
+        </p>
+        <p class="letter-sign">Ton amour, pour toujours.</p>
+      </article>
+    </section>
+
+    <!-- ============== RAISONS ============== -->
+    <section class="section reasons-section" id="raisons">
+      <div class="section-head reveal">
+        <p class="eyebrow">Mille et une raisons</p>
+        <h2 class="section-title">Je t'aime pour…</h2>
+        <p class="section-sub">… et pour tant d'autres choses encore.</p>
+      </div>
+
+      <div class="reasons-grid">
+        <article class="reason-card reveal">
+          <span class="reason-emoji" aria-hidden="true">🌅</span>
+          <h3>Ton sourire</h3>
+          <p>Qui illumine même mes journées les plus grises.</p>
+        </article>
+        <article class="reason-card reveal">
+          <span class="reason-emoji" aria-hidden="true">🐎</span>
+          <h3>Ta passion</h3>
+          <p>La grâce avec laquelle tu montes à cheval me fait rêver.</p>
+        </article>
+        <article class="reason-card reveal">
+          <span class="reason-emoji" aria-hidden="true">💫</span>
+          <h3>Ton rire</h3>
+          <p>Ma musique préférée, juste après celle qui porte ton nom.</p>
+        </article>
+        <article class="reason-card reveal">
+          <span class="reason-emoji" aria-hidden="true">🤍</span>
+          <h3>Ta douceur</h3>
+          <p>Et cette force tranquille qui te rend unique au monde.</p>
+        </article>
+        <article class="reason-card reveal">
+          <span class="reason-emoji" aria-hidden="true">🌙</span>
+          <h3>Nos silences</h3>
+          <p>Où, tout près de toi, je n'ai besoin de rien d'autre.</p>
+        </article>
+        <article class="reason-card reveal">
+          <span class="reason-emoji" aria-hidden="true">∞</span>
+          <h3>Nous deux</h3>
+          <p>Pour tout ce que nous sommes, et tout ce que nous serons.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============== CHEVAUX ============== -->
+    <section class="section horses-section" id="chevaux">
+      <div class="scene" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="stars-far"></div>
+        <div class="hill hill-3"></div>
+        <div class="hill hill-2"></div>
+        <div class="hill hill-1"></div>
+        <div class="horse">🐎</div>
+        <div class="grass"></div>
+      </div>
+
+      <div class="horses-text reveal">
+        <p class="eyebrow light">Mon cœur au galop</p>
+        <h2 class="section-title light">Mon cœur galope pour toi</h2>
+        <p class="horses-body">
+          On dit que le cheval choisit son cavalier. Moi, c'est toi que j'ai
+          choisie — et chaque battement de mon cœur part au galop vers le tien.
+        </p>
+        <p class="horses-signature">Tu seras toujours ma cavalière préférée. 🐴</p>
+      </div>
+    </section>
+
+    <!-- ============== ÉTOILES / COMPTEUR ============== -->
+    <section class="section stars-section" id="etoiles">
+      <div class="stars-layer" aria-hidden="true"></div>
+      <div class="shooting-star" aria-hidden="true"></div>
+
+      <div class="stars-content reveal">
+        <p class="eyebrow light">Sous le même ciel</p>
+        <h2 class="section-title light">Toujours, je pense à toi</h2>
+        <p class="stars-body">
+          Où que tu sois, nous regardons les mêmes étoiles.
+          Et chacune d'elles, tout là-haut, connaît déjà ton nom.
+        </p>
+
+        <!-- Compteur de jours : activé quand une date est réglée dans js/script.js -->
+        <div class="counter" id="counter" hidden>
+          <span class="counter-num" id="counterNum">0</span>
+          <span class="counter-label">jours à illuminer ma vie</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== SURPRISE ============== -->
+    <section class="section surprise-section" id="surprise">
+      <div class="section-head reveal">
+        <p class="eyebrow">Un dernier secret…</p>
+        <h2 class="section-title">Appuie sur mon cœur</h2>
+        <p class="section-sub">J'ai gardé le plus important pour la fin.</p>
+      </div>
+
+      <button class="heart-button reveal" id="heartButton" aria-label="Découvrir le secret">
+        <span class="heart-shape" aria-hidden="true">❤</span>
+      </button>
+    </section>
+
+  </main>
+
+  <!-- ============== PIED DE PAGE ============== -->
+  <footer class="footer">
+    <p class="footer-love">Fait avec tout mon amour, rien que pour toi.</p>
+    <p class="footer-sign">Pour la plus belle des cavalières · <span>Elise</span></p>
+    <p class="footer-hearts" aria-hidden="true">🐴 · 💛 · ✦</p>
+  </footer>
+
+  <!-- ============== MODALE SURPRISE ============== -->
+  <div class="modal-overlay" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="Fermer">×</button>
+      <div class="modal-emoji" aria-hidden="true">🐴💛</div>
+      <h2 id="modalTitle" class="modal-title">Je t'aime, Elise.</h2>
+      <p class="modal-text">
+        Plus que les mots, plus que les étoiles,<br />
+        plus que tous les chevaux du monde.<br />
+        Pour toujours — et à jamais.
+      </p>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
