@@ -1,0 +1,672 @@
+/* =========================================================
+   Pour Elise — feuille de style
+   Palette romantique : crépuscule, rose poudré & or
+   ========================================================= */
+
+:root {
+  --cream:        #fff7f1;
+  --cream-2:      #fdeee6;
+  --blush:        #f7d9d4;
+  --rose:         #d7708a;
+  --rose-deep:    #b24b6a;
+  --wine:         #6e2b43;
+  --wine-soft:    #8a3a55;
+  --gold:         #d8a24a;
+  --gold-soft:    #e7c07a;
+  --ink:          #4a2230;
+  --twilight:     #2b1a33;
+  --twilight-2:   #3d2347;
+
+  --font-script:  'Great Vibes', cursive;
+  --font-serif:   'Cormorant Garamond', Georgia, serif;
+  --font-sans:    'Josefin Sans', system-ui, sans-serif;
+
+  --shadow-soft:  0 18px 50px -20px rgba(110, 43, 67, 0.45);
+  --shadow-card:  0 12px 34px -16px rgba(110, 43, 67, 0.35);
+  --maxw:         1100px;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { margin: 0; font-weight: 500; }
+p { margin: 0; }
+
+::selection {
+  background: var(--rose);
+  color: #fff;
+}
+
+/* ---------- Typographie commune ---------- */
+.eyebrow {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.42em;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--rose-deep);
+  margin-bottom: 0.9rem;
+  opacity: 0.9;
+}
+.eyebrow.light { color: var(--gold-soft); }
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  font-style: italic;
+  color: var(--wine);
+  line-height: 1.1;
+}
+.section-title.light { color: #fff; }
+
+.section-sub {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--wine-soft);
+  margin-top: 0.6rem;
+  opacity: 0.85;
+}
+
+/* ---------- Pétales qui tombent ---------- */
+.petals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  overflow: hidden;
+}
+.petal {
+  position: absolute;
+  top: -8vh;
+  font-size: 1.1rem;
+  will-change: transform, opacity;
+  animation: petal-fall linear infinite;
+  filter: drop-shadow(0 2px 3px rgba(178, 75, 106, 0.25));
+}
+@keyframes petal-fall {
+  0%   { transform: translate3d(0, -10vh, 0) rotate(0deg);   opacity: 0; }
+  10%  { opacity: 0.9; }
+  90%  { opacity: 0.9; }
+  100% { transform: translate3d(var(--drift, 40px), 110vh, 0) rotate(540deg); opacity: 0; }
+}
+
+/* ---------- Bouton musique ---------- */
+.music-toggle {
+  position: fixed;
+  top: 1.2rem;
+  right: 1.2rem;
+  z-index: 70;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.05rem;
+  border: 1px solid rgba(216, 162, 74, 0.55);
+  border-radius: 999px;
+  background: rgba(255, 247, 241, 0.82);
+  backdrop-filter: blur(8px);
+  color: var(--wine);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+.music-toggle:hover { transform: translateY(-2px); }
+.music-toggle .music-icon {
+  font-size: 1rem;
+  line-height: 1;
+  transition: transform 0.4s ease;
+}
+.music-toggle.playing {
+  background: var(--rose);
+  color: #fff;
+  border-color: var(--rose);
+}
+.music-toggle.playing .music-icon { animation: spin 2.4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- HERO ---------- */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 2rem;
+  overflow: hidden;
+  background:
+    radial-gradient(130% 90% at 50% -10%, #ffd9c7 0%, transparent 55%),
+    radial-gradient(120% 80% at 80% 20%, #f6c2cf 0%, transparent 55%),
+    linear-gradient(170deg, #ffe9df 0%, #f7c9d2 40%, #d98fa6 72%, #8a5a86 100%);
+}
+.hero::after {
+  /* voile doux en bas pour la transition */
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 28vh;
+  background: linear-gradient(to bottom, transparent, var(--cream));
+  pointer-events: none;
+}
+.hero-inner { position: relative; z-index: 3; max-width: 760px; }
+
+.overline {
+  text-transform: uppercase;
+  letter-spacing: 0.5em;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--wine-soft);
+  margin-bottom: 1.4rem;
+  padding-left: 0.5em;
+}
+.hero-name {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(5rem, 20vw, 12rem);
+  line-height: 0.9;
+  color: var(--wine);
+  text-shadow: 0 10px 40px rgba(110, 43, 67, 0.3);
+  margin-bottom: 0.6rem;
+}
+.hero-tagline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.15rem, 2.6vw, 1.6rem);
+  color: var(--wine);
+  opacity: 0.92;
+  max-width: 34ch;
+  margin: 0 auto;
+}
+.scroll-cue {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 2.6rem;
+  text-decoration: none;
+  color: var(--wine);
+  font-size: 0.74rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  transition: opacity 0.3s ease;
+}
+.scroll-cue:hover { opacity: 1; }
+.scroll-cue .arrow {
+  font-size: 1.3rem;
+  animation: bob 1.8s ease-in-out infinite;
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(8px); }
+}
+
+/* petits cœurs qui montent dans le hero */
+.hero-hearts { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.float-heart {
+  position: absolute;
+  bottom: -5%;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1rem;
+  animation: rise linear infinite;
+  will-change: transform, opacity;
+}
+@keyframes rise {
+  0%   { transform: translateY(0) scale(0.6); opacity: 0; }
+  12%  { opacity: 0.85; }
+  100% { transform: translateY(-105vh) scale(1.1); opacity: 0; }
+}
+
+/* ---------- Sections génériques ---------- */
+.section {
+  position: relative;
+  padding: clamp(4.5rem, 10vw, 8rem) 1.5rem;
+}
+.section-head { text-align: center; max-width: 720px; margin: 0 auto 3rem; }
+
+/* ---------- Lettre ---------- */
+.letter-section { background: var(--cream); }
+.letter {
+  max-width: 680px;
+  margin: 0 auto;
+  background:
+    linear-gradient(180deg, #fffdfb, #fff6ef);
+  border: 1px solid rgba(216, 162, 74, 0.35);
+  border-radius: 6px;
+  padding: clamp(2rem, 5vw, 3.4rem);
+  box-shadow: var(--shadow-soft);
+  position: relative;
+}
+.letter::before {
+  content: "❦";
+  position: absolute;
+  top: -0.9rem; left: 50%;
+  transform: translateX(-50%);
+  background: var(--cream);
+  padding: 0 0.6rem;
+  color: var(--gold);
+  font-size: 1.4rem;
+}
+.letter-line {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+  color: var(--ink);
+  margin-bottom: 1.3rem;
+}
+.letter-line.drop-cap::first-letter {
+  font-family: var(--font-script);
+  font-size: 3.4em;
+  float: left;
+  line-height: 0.7;
+  padding: 0.1em 0.12em 0 0;
+  color: var(--rose-deep);
+}
+.letter-sign {
+  font-family: var(--font-script);
+  font-size: 2rem;
+  color: var(--rose-deep);
+  text-align: right;
+  margin-top: 1.5rem;
+}
+
+/* ---------- Raisons ---------- */
+.reasons-section {
+  background: linear-gradient(180deg, var(--cream), var(--cream-2));
+}
+.reasons-grid {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+.reason-card {
+  background: #fffdfb;
+  border-radius: 18px;
+  padding: 2.2rem 1.8rem;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(215, 112, 138, 0.14);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.reason-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--rose), var(--gold-soft));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.reason-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 46px -18px rgba(110, 43, 67, 0.4);
+}
+.reason-card:hover::before { transform: scaleX(1); }
+.reason-emoji {
+  font-size: 2.4rem;
+  display: block;
+  margin-bottom: 0.9rem;
+}
+.reason-card h3 {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.6rem;
+  color: var(--wine);
+  margin-bottom: 0.5rem;
+}
+.reason-card p {
+  font-size: 0.98rem;
+  color: var(--wine-soft);
+}
+
+/* ---------- Chevaux : scène de coucher de soleil ---------- */
+.horses-section {
+  background: linear-gradient(175deg, #f7b5a0 0%, #e98aa0 32%, #a65d86 66%, #5e3a6e 100%);
+  color: #fff;
+  text-align: center;
+  overflow: hidden;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+.sun {
+  position: absolute;
+  top: 16%;
+  left: 50%;
+  width: min(42vw, 360px);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6e2 0%, #ffe3a6 38%, rgba(255, 213, 140, 0.35) 62%, transparent 72%);
+  box-shadow: 0 0 120px 50px rgba(255, 224, 170, 0.5);
+  animation: sun-glow 6s ease-in-out infinite;
+}
+@keyframes sun-glow {
+  0%, 100% { filter: brightness(1); }
+  50%      { filter: brightness(1.12); }
+}
+.hill {
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+.hill-3 { bottom: 20%; height: 34%; background: #7a4a7e; opacity: 0.55; }
+.hill-2 { bottom: 12%; height: 30%; background: #6a3d6e; opacity: 0.75; }
+.hill-1 { bottom: 0;   height: 26%; background: #47284f; }
+.grass {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 14%;
+  background: linear-gradient(to top, #2f1b38, transparent);
+}
+.horse {
+  position: absolute;
+  bottom: 21%;
+  left: -12%;
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  transform: scaleX(-1);
+  filter: brightness(0) drop-shadow(0 6px 6px rgba(0,0,0,0.25));
+  animation: gallop 14s linear infinite;
+}
+@keyframes gallop {
+  0%   { left: -12%;  transform: scaleX(-1) translateY(0); }
+  50%  { transform: scaleX(-1) translateY(-10px); }
+  100% { left: 108%;  transform: scaleX(-1) translateY(0); }
+}
+.stars-far {
+  position: absolute;
+  inset: 0 0 40% 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20% 30%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1.5px 1.5px at 70% 18%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 45% 42%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 88% 36%, rgba(255,255,255,0.5), transparent);
+  opacity: 0.5;
+}
+.horses-text { position: relative; z-index: 2; max-width: 620px; margin: 0 auto; }
+.horses-body {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.6vw, 1.5rem);
+  font-style: italic;
+  margin: 1.2rem auto 1.6rem;
+  text-shadow: 0 2px 20px rgba(60, 25, 60, 0.5);
+}
+.horses-signature {
+  font-family: var(--font-script);
+  font-size: 2rem;
+  color: #ffe9c7;
+}
+
+/* ---------- Étoiles / compteur ---------- */
+.stars-section {
+  background: linear-gradient(180deg, #2b1a33 0%, #241233 55%, #1b0f26 100%);
+  color: #fff;
+  text-align: center;
+  overflow: hidden;
+}
+.stars-layer {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 15% 20%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 35% 60%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 55% 25%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(2px 2px at 72% 50%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 85% 72%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 25% 80%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1.5px 1.5px at 65% 85%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 90% 15%, rgba(255,255,255,0.6), transparent);
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+  from { opacity: 0.55; }
+  to   { opacity: 1; }
+}
+.shooting-star {
+  position: absolute;
+  top: 18%;
+  left: 10%;
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(90deg, #fff, transparent);
+  border-radius: 2px;
+  opacity: 0;
+  transform: rotate(18deg);
+  animation: shoot 7s ease-in infinite;
+}
+@keyframes shoot {
+  0%   { opacity: 0; transform: translate(0, 0) rotate(18deg); }
+  6%   { opacity: 1; }
+  16%  { opacity: 0; transform: translate(60vw, 26vh) rotate(18deg); }
+  100% { opacity: 0; }
+}
+.stars-content { position: relative; z-index: 2; max-width: 620px; margin: 0 auto; }
+.stars-body {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.6vw, 1.5rem);
+  font-style: italic;
+  margin-top: 1.2rem;
+  opacity: 0.92;
+}
+.counter {
+  margin-top: 2.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+/* respecte l'attribut hidden (le compteur est caché tant qu'aucune date n'est réglée) */
+[hidden] { display: none !important; }
+.counter-num {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 9vw, 5rem);
+  color: var(--gold-soft);
+  line-height: 1;
+  text-shadow: 0 0 30px rgba(231, 192, 122, 0.5);
+}
+.counter-label {
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ---------- Surprise ---------- */
+.surprise-section {
+  background: linear-gradient(180deg, #1b0f26 0%, #3a1b36 60%, #7a2e43 100%);
+  color: #fff;
+  text-align: center;
+}
+.surprise-section .section-title { color: #fff; }
+.surprise-section .eyebrow { color: var(--gold-soft); }
+.surprise-section .section-sub { color: rgba(255,255,255,0.8); }
+
+.heart-button {
+  margin: 1rem auto 0;
+  display: grid;
+  place-items: center;
+  width: 150px;
+  height: 150px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+.heart-shape {
+  font-size: 7rem;
+  line-height: 1;
+  color: var(--rose);
+  filter: drop-shadow(0 10px 24px rgba(215, 112, 138, 0.6));
+  animation: heartbeat 1.4s ease-in-out infinite;
+  transition: transform 0.2s ease;
+}
+.heart-button:hover .heart-shape { transform: scale(1.08); }
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14%      { transform: scale(1.16); }
+  28%      { transform: scale(1); }
+  42%      { transform: scale(1.12); }
+  70%      { transform: scale(1); }
+}
+
+/* cœurs qui explosent */
+.burst-heart {
+  position: fixed;
+  z-index: 80;
+  pointer-events: none;
+  font-size: 1.4rem;
+  will-change: transform, opacity;
+  animation: burst 1.4s ease-out forwards;
+}
+@keyframes burst {
+  0%   { transform: translate(0,0) scale(0.4); opacity: 1; }
+  100% { transform: translate(var(--bx), var(--by)) scale(1.1); opacity: 0; }
+}
+
+/* ---------- Pied de page ---------- */
+.footer {
+  background: #7a2e43;
+  color: #ffe9df;
+  text-align: center;
+  padding: 3.4rem 1.5rem;
+}
+.footer-love {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.3rem;
+}
+.footer-sign {
+  margin-top: 0.6rem;
+  letter-spacing: 0.1em;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+.footer-sign span { font-family: var(--font-script); font-size: 1.5rem; color: var(--gold-soft); }
+.footer-hearts { margin-top: 1rem; letter-spacing: 0.4em; opacity: 0.8; }
+
+/* ---------- Modale ---------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: rgba(43, 20, 40, 0.62);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.modal-overlay.show { opacity: 1; }
+.modal-card {
+  position: relative;
+  max-width: 460px;
+  width: 100%;
+  text-align: center;
+  background: linear-gradient(180deg, #fffdfb, #fff2ea);
+  border: 1px solid rgba(216, 162, 74, 0.5);
+  border-radius: 22px;
+  padding: 3rem 2.2rem 2.6rem;
+  box-shadow: 0 30px 80px -24px rgba(0,0,0,0.6);
+  transform: translateY(16px) scale(0.96);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.modal-overlay.show .modal-card { transform: translateY(0) scale(1); }
+.modal-emoji { font-size: 2.6rem; margin-bottom: 0.6rem; }
+.modal-title {
+  font-family: var(--font-script);
+  font-size: 2.8rem;
+  color: var(--rose-deep);
+  margin-bottom: 0.8rem;
+}
+.modal-text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+.modal-close {
+  position: absolute;
+  top: 0.8rem; right: 1rem;
+  border: none;
+  background: none;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: var(--wine-soft);
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+.modal-close:hover { opacity: 1; }
+
+/* ---------- Apparition au défilement ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.in-view { opacity: 1; transform: none; }
+.reasons-grid .reason-card:nth-child(2) { transition-delay: 0.08s; }
+.reasons-grid .reason-card:nth-child(3) { transition-delay: 0.16s; }
+.reasons-grid .reason-card:nth-child(4) { transition-delay: 0.24s; }
+.reasons-grid .reason-card:nth-child(5) { transition-delay: 0.32s; }
+.reasons-grid .reason-card:nth-child(6) { transition-delay: 0.40s; }
+
+/* ---------- Traînée de cœurs (curseur) ---------- */
+.cursor-heart {
+  position: fixed;
+  z-index: 55;
+  pointer-events: none;
+  font-size: 0.9rem;
+  animation: cursor-fade 1s ease-out forwards;
+}
+@keyframes cursor-fade {
+  0%   { transform: translate(-50%, -50%) scale(1);   opacity: 0.9; }
+  100% { transform: translate(-50%, -140%) scale(0.3); opacity: 0; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  .music-label { display: none; }
+  .music-toggle { padding: 0.6rem; }
+  .letter-line.drop-cap::first-letter { font-size: 2.8em; }
+  .hero-tagline br { display: none; }
+}
+
+/* ---------- Accessibilité : mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+  .petals, .hero-hearts, .shooting-star, .horse { display: none; }
+}
